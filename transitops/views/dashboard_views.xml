@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Simple KPI dashboard using pivot/graph on vehicles as a fast win.
+         Swap for an OWL dashboard component later if time allows. -->
+    <record id="action_vehicle_kpi_pivot" model="ir.actions.act_window">
+        <field name="name">Fleet KPIs</field>
+        <field name="res_model">transitops.vehicle</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+</odoo>

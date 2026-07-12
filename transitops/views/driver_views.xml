@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_driver_tree" model="ir.ui.view">
+        <field name="name">transitops.driver.tree</field>
+        <field name="model">transitops.driver</field>
+        <field name="arch" type="xml">
+            <list string="Drivers" decoration-success="status=='available'"
+                  decoration-info="status=='on_trip'" decoration-warning="status=='off_duty'"
+                  decoration-danger="status=='suspended' or license_valid==False">
+                <field name="name"/>
+                <field name="license_number"/>
+                <field name="license_category"/>
+                <field name="license_expiry_date"/>
+                <field name="license_valid" optional="hide"/>
+                <field name="safety_score"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_driver_form" model="ir.ui.view">
+        <field name="name">transitops.driver.form</field>
+        <field name="model">transitops.driver</field>
+        <field name="arch" type="xml">
+            <form string="Driver">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="available,on_trip,off_duty,suspended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="license_number"/>
+                            <field name="license_category"/>
+                            <field name="license_expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="contact_number"/>
+                            <field name="safety_score"/>
+                            <field name="license_valid"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Trips">
+                            <field name="trip_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="source"/>
+                                    <field name="destination"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_driver_search" model="ir.ui.view">
+        <field name="name">transitops.driver.search</field>
+        <field name="model">transitops.driver</field>
+        <field name="arch" type="xml">
+            <search string="Drivers">
+                <field name="name"/>
+                <field name="license_number"/>
+                <filter string="Available" name="filter_available" domain="[('status','=','available')]"/>
+                <filter string="Suspended" name="filter_suspended" domain="[('status','=','suspended')]"/>
+                <filter string="License Expired" name="filter_expired" domain="[('license_valid','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_driver" model="ir.actions.act_window">
+        <field name="name">Drivers</field>
+        <field name="res_model">transitops.driver</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

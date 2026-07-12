@@ -1,0 +1,22 @@
+{
+    'name': 'TransitOps - Smart Transport Operations Platform',
+    'version': '1.0',
+    'summary': 'Vehicle, Driver, Trip, Maintenance, Fuel & Expense Management',
+    'category': 'Operations',
+    'depends': ['base', 'mail'],
+    'data': [
+        'security/transitops_groups.xml',
+        'security/ir.model.access.csv',
+        'data/sequence_data.xml',
+        'views/vehicle_views.xml',
+        'views/driver_views.xml',
+        'views/trip_views.xml',
+        'views/maintenance_views.xml',
+        'views/fuel_expense_views.xml',
+        'views/dashboard_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

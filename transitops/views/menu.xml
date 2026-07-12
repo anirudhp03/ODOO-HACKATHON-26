@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_transitops_root" name="TransitOps" sequence="10"/>
+
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_transitops_root"
+              action="action_vehicle_kpi_pivot" sequence="1"/>
+
+    <menuitem id="menu_operations" name="Operations" parent="menu_transitops_root" sequence="2"/>
+    <menuitem id="menu_trip" name="Trips" parent="menu_operations" action="action_trip" sequence="1"/>
+    <menuitem id="menu_maintenance" name="Maintenance" parent="menu_operations" action="action_maintenance" sequence="2"/>
+
+    <menuitem id="menu_fleet" name="Fleet" parent="menu_transitops_root" sequence="3"/>
+    <menuitem id="menu_vehicle" name="Vehicles" parent="menu_fleet" action="action_vehicle" sequence="1"/>
+    <menuitem id="menu_driver" name="Drivers" parent="menu_fleet" action="action_driver" sequence="2"/>
+
+    <menuitem id="menu_finance" name="Finance" parent="menu_transitops_root" sequence="4"/>
+    <menuitem id="menu_fuel_log" name="Fuel Logs" parent="menu_finance" action="action_fuel_log" sequence="1"/>
+    <menuitem id="menu_expense" name="Expenses" parent="menu_finance" action="action_expense" sequence="2"/>
+</odoo>
